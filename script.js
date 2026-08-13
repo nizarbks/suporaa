@@ -10,6 +10,13 @@ form.addEventListener('submit', async (event) => {
     const response = await fetch('/.netlify/functions/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);
+    if (typeof fbq === 'function') {
+  fbq('track', 'Purchase', {
+    value: 199,
+    currency: 'MAD',
+    content_name: 'ستاند مغناطيسي قابل للطي'
+  });
+}
     form.reset();
     message.className = 'success'; message.textContent = 'تم تسجيل طلبك بنجاح! غادي نتاصلوا بك قريباً لتأكيد التوصيل.';
   } catch (error) {
